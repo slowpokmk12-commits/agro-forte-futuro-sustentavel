@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Futuro Sustentável</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Seleciona todos os cards que têm o atributo data-url
+        const cards = document.querySelectorAll('.card[data-url]');
+
+        cards.forEach(card => {
+            // Garante que o cursor do mouse vai virar a "mãozinha" de clique
+            card.style.cursor = 'pointer';
+
+            // Adiciona o evento de clique em cada quadrado
+            card.addEventListener('click', () => {
+                const destino = card.getAttribute('data-url');
+                
+                if (destino) {
+                    window.location.href = destino; // Faz a página mudar
+                }
+            });
+        });
+    });
+</script>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-leaf"></i> Agro<span>Futuro</span>
+        </div>
+        
+        <button class="menu-toggle" id="mobile-menu" aria-label="Abrir menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="#inicio" class="nav-link">Início</a></li>
+                <li><a href="#sobre" class="nav-link">Tecnologias</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>O Futuro da Agricultura é <span>Sustentável</span></h1>
+            <p>Unindo tecnologia de ponta, inteligência artificial e preservação ambiental para alimentar as próximas gerações.</p>
+            <a href="#sobre" class="btn-principal">Descubra Como</a>
+        </div>
+    </section>
+
+    <section id="sobre" class="recursos">
+        <h2>Inovação no Campo</h2>
+        <p class="subtitulo">Como transformamos a produção agrícola com respeito à natureza.</p>
+        
+     <div class="card" data-url="monitoramento.html">
+    <h3>Monitoramento Inteligente</h3>
+    <p>Uso de drones e sensores IoT para analisar a saúde do solo...</p>
+</div>
+
+<div class="card" data-url="irrigacao.html">
+    <h3>Irrigação de Precisão</h3>
+    <p>Sistemas automatizados que utilizam a quantidade exata de água...</p>
+</div>
+
+<div class="card" data-url="carbono.html">
+    <h3>Carbono Neutro</h3>
+    <p>Práticas agrícolas regenerativas que sequestram carbono...</p>
+</div>
+<div class="card" data-url="equilibrio.html">
+          <h3>Equilíbrio da Tecnologia na Agricultura</h3>
+          <p>O uso consciente de inovações para impulsionar a produção sem agredir o ecossistema.</p>
+      </div>
+
+      <div class="card" data-url="ajuda.html">
+          <h3>Como que Tudo isso se Ajuda</h3>
+          <p>Entenda a integração entre monitoramento, irrigação e sustentabilidade trabalhando juntos.</p>
+      </div>
+<div class="aviso-feedback-lateral">
+    <h3>Queremos ouvir você!</h3>
+    <p>Sua opinião ajuda a transformar a produção agrícola. Compartilhe suas ideias e sugestões conosco.</p>
+    <a href="#feedback-section" class="btn-rolar-feedback">Deixar Feedback</a>
+</div>
+    </section>
+    <section id="quiz-mitos-verdades" class="recursos">
+    <h2>Mitos vs. Verdades da Agricultura Digital</h2>
+    <p class="subtitulo">Clique nos cartões abaixo para descobrir o que é real na tecnologia do campo!</p>
+
+    <div class="container-quiz">
+        <div class="card-quiz" onclick="revelarResposta(this)">
+            <div class="pergunta"><strong>Mito ou Verdade?</strong> A tecnologia no campo gasta mais água e energia.</div>
+            <div class="resposta-quiz" style="display: none;">
+                <span class="tag-mito">❌ MITO!</span>
+                <p>É exatamente o oposto! Com a Irrigação de Precisão, os sensores avisam onde o solo precisa de água, evitando o desperdício e economizando recursos.</p>
+            </div>
+        </div>
+
+        <div class="card-quiz" onclick="revelarResposta(this)">
+            <div class="pergunta"><strong>Mito ou Verdade?</strong> Pequenos produtores também podem usar tecnologia.</div>
+            <div class="resposta-quiz" style="display: none;">
+                <span class="tag-verdade">✅ VERDADE!</span>
+                <p>Hoje existem muitos aplicativos gratuitos e ferramentas de baixo custo que ajudam o pequeno produtor a monitorar o tempo e a cuidar da plantação.</p>
+            </div>
+        </div>
+
+        <div class="card-quiz" onclick="revelarResposta(this)">
+            <div class="pergunta"><strong>Mito ou Verdade?</strong> Drones e robôs vão substituir completamente as pessoas no agro.</div>
+            <div class="resposta-quiz" style="display: none;">
+                <span class="tag-mito">❌ MITO!</span>
+                <p>As máquinas apenas ajudam nas tarefas pesadas e repetitivas. A inteligência, o cuidado com a terra e as decisões finais sempre dependem do ser humano!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer id="contato">
+        <p>&copy; 2026 Agro Futuro Sustentável. Cultivando a tecnologia de amanhã.</p>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('mobile-menu');
+        const navMenu = document.querySelector('.nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link, .btn-nav');
+
+        // Abre e fecha o menu ao clicar no botão hamburguer
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Fecha o menu automaticamente ao clicar em qualquer link (bom para navegação interna)
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+    <section id="jogo-section" style="padding: 40px; text-align: center; background-color: #eef7ee;">
+    <h2 style="color: #135829; font-family: sans-serif;">Desafio AgroFuturo</h2>
+    <p style="color: #555; max-width: 600px; margin: 0 auto 20px;">
+        Mostre que você entende de sustentabilidade! Colete os recursos naturais e desvie da poluição no nosso mini-jogo.
+    </p>
+    <button id="btn-abrir-jogo" class="btn-rolar-feedback" style="background-color: #4CAF50;">
+        Jogar Colheita Sustentável 🌾
+    </button>
+</section>
+
+<div id="modal-jogo" class="modal">
+    <div class="conteudo-modal">
+        <span class="btn-fechar-jogo">&times;</span>
+        <h3 style="color: #135829; margin-top: 0;">Colheita Sustentável</h3>
+        <p style="font-size: 14px; color: #666; margin-bottom: 10px;">Use as **Setas (Esquerda/Direita)** ou o **Mouse** para mover a cesta.</p>
+        
+        <div id="painel-placar">
+            <span>Pontos: <strong id="pontuacao">0</strong></span>
+            <span>Vidas: <strong id="vidas">3</strong></span>
+        </div>
+
+        <div id="tela-jogo">
+            <div id="jogador-cesta">🧺</div>
+            <div id="objeto-caindo">💧</div>
+        </div>
+
+        <button id="btn-reiniciar-jogo" style="display: none;">Jogar Novamente</button>
+    </div>
+</div>
+   <section id="feedback-section">
+    <h2>Sua opinião é importante para nós!</h2>
+    <p>Deixe seu feedback para melhorarmos o AgroFuturo.</p>
+
+    <form id="form-feedback">
+        <input type="text" id="fb-nome" placeholder="Seu Nome" required>
+        <input type="email" id="fb-email" placeholder="Seu E-mail" required>
+        <textarea id="fb-mensagem" placeholder="Digite seu feedback aqui..." rows="5" required></textarea>
+        
+        <button type="submit" id="btn-enviar">Enviar Feedback</button>
+    </form>
+</section>
+    <script src="script.js"></script>
+</body>
+</html>

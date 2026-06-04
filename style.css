@@ -1,0 +1,526 @@
+/* Configurações Gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f9fbf9;
+    color: #333;
+}
+
+/* Menu de Navegação */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2d5a27;
+    white-space: nowrap;
+}
+
+.logo i {
+    color: #4caf50;
+    margin-right: 5px;
+}
+
+.logo span {
+    color: #1b4314;
+}
+
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    transition: color 0.3s, background 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #4caf50;
+}
+
+.btn-nav {
+    background-color: #4caf50;
+    color: white !important;
+    padding: 10px 24px;
+    border-radius: 20px;
+}
+
+.btn-nav:hover {
+    background-color: #388e3c;
+}
+
+/* Botão Menu Hamburguer (Escondido no Desktop) */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1100;
+}
+
+.menu-toggle .bar {
+    height: 3px;
+    width: 100%;
+    background-color: #1b4314;
+    border-radius: 10px;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Seção Hero (Banner Principal) */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                url('https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?q=80&w=1920') no-repeat center center/cover;
+    height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero-content h1 span {
+    color: #4caf50;
+}
+
+.hero-content p {
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    opacity: 0.9;
+}
+
+.btn-principal {
+    display: inline-block;
+    background-color: #4caf50;
+    color: white;
+    text-decoration: none;
+    padding: 12px 35px;
+    font-weight: 600;
+    border-radius: 30px;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.btn-principal:hover {
+    background-color: #388e3c;
+    transform: translateY(-2px);
+}
+
+/* Seção de Recursos (Cards) */
+.recursos {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.recursos h2 {
+    font-size: 36px;
+    color: #1b4314;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    color: #777;
+    margin-bottom: 50px;
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    width: 320px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+    border-top: 4px solid transparent;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-top: 4px solid #4caf50;
+}
+
+.card i {
+    font-size: 40px;
+    color: #4caf50;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 22px;
+    color: #2d5a27;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Rodapé */
+footer {
+    background-color: #1b4314;
+    color: #a3b899;
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 14px;
+}
+
+/* ===================================================
+   RESPONSIVIDADE (Telas menores/Celular) 
+   =================================================== */
+@media (max-width: 768px) {
+    header {
+        padding: 20px 5%;
+    }
+
+    .menu-toggle {
+        display: flex; /* Mostra o botão hambúrguer */
+    }
+
+    /* Transformação do Hamburguer em um "X" quando ativo */
+    .menu-toggle.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .menu-toggle.active .bar:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+    .menu-toggle.active .bar:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    /* Menu Lateral/Oculto que aparece ao clicar */
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Escondido para fora da tela */
+        width: 70%;
+        height: 100vh;
+        background-color: #ffffff;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        transition: right 0.4s ease-in-out;
+        padding-top: 100px;
+    }
+
+    .nav-menu.active {
+        right: 0; /* Entra na tela */
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        gap: 40px;
+        align-items: center;
+    }
+
+    .nav-menu a {
+        font-size: 20px;
+    }
+
+    /* Ajustes na Hero para celular */
+    .hero-content h1 {
+        font-size: 32px;
+    }
+    .hero-content p {
+        font-size: 16px;
+    }
+}
+/* --- ESTILOS DA SEÇÃO DE FEEDBACK --- */
+#feedback-section {
+    padding: 40px;
+    text-align: center;
+    background-color: #f9f9f9;
+}
+
+#feedback-section h2 {
+    color: #135829;
+    font-family: sans-serif;
+    margin-bottom: 10px;
+}
+
+#feedback-section p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+#form-feedback {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#form-feedback input, 
+#form-feedback textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+#form-feedback input:focus, 
+#form-feedback textarea:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+}
+
+#btn-enviar {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#btn-enviar:hover {
+    background-color: #135829;
+    transform: scale(1.02);
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+}
+.recursos {
+    display: flex;
+    flex-wrap: wrap; /* Permite que os cards se ajustem em telas menores */
+    justify-content: space-between; /* Empurra os cards para a esquerda e o aviso para a direita */
+    align-items: flex-start; /* Alinha todo mundo pelo topo */
+    gap: 20px; /* Cria um espaço entre os cards e o aviso */
+    /* --- ESTILO DO AVISO LATERAL DE FEEDBACK --- */
+.aviso-feedback-lateral {
+    flex: 1; /* Faz o bloco crescer e ocupar o espaço em branco */
+    min-width: 300px; /* Não deixa ele esmagado em telas menores */
+    max-width: 450px; /* Limita o tamanho máximo para ficar elegante */
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid #135829; /* Barrinha verde na esquerda do bloco */
+    box-sizing: border-box;
+}
+
+.aviso-feedback-lateral h3 {
+    color: #135829;
+    font-family: sans-serif;
+    font-size: 22px;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.aviso-feedback-lateral p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* Botão de atalho dentro do aviso */
+.btn-rolar-feedback {
+    display: inline-block;
+    background-color: #135829;
+    color: white;
+    text-align: center;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+.btn-rolar-feedback:hover {
+    background-color: #4CAF50; /* Muda para o verde claro ao passar o mouse */
+    transform: translateY(-2px); /* Dá um leve efeito de flutuar */
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* ATENÇÃO: Essa linha faz a tela deslizar suavemente em vez de dar um tranco */
+html {
+    scroll-behavior: smooth;
+}
+}
+/* --- ESTILOS DO MINI-JOGO (MODAL) --- */
+.modal {
+    display: none; /* Escondido por padrão */
+    position: fixed;
+    z-index: 2000; /* Fica por cima de tudo */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Fundo escurecido */
+    justify-content: center;
+    align-items: center;
+}
+
+.conteudo-modal {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0px 5px 25px rgba(0,0,0,0.3);
+}
+
+.btn-fechar-jogo {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+}
+.btn-fechar-jogo:hover { color: #333; }
+
+#painel-placar {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-family: sans-serif;
+}
+
+/* Área interna do jogo */
+#tela-jogo {
+    width: 100%;
+    height: 350px;
+    background-color: #d0edd0; /* Cenário verde claro */
+    border: 3px solid #135829;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden; /* Não deixa os itens saírem da caixa */
+    cursor: none; /* Esconde o mouse dentro do jogo para jogar com o ponteiro se quiser */
+}
+
+/* O jogador (Cesta) */
+#jogador-cesta {
+    width: 60px;
+    height: 40px;
+    font-size: 35px;
+    position: absolute;
+    bottom: 10px;
+    left: 195px; /* Centro inicial */
+    transition: left 0.05s linear;
+}
+
+/* O item que cai do céu */
+#objeto-caindo {
+    width: 30px;
+    height: 30px;
+    font-size: 30px;
+    position: absolute;
+    top: -40px;
+    left: 200px;
+}
+
+#btn-reiniciar-jogo {
+    margin-top: 15px;
+    background-color: #135829;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+/* Estilos do Quiz */
+.container-quiz {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.card-quiz {
+    background-color: #ffffff;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.card-quiz:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.pergunta {
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.resposta-quiz {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #e0e0e0;
+    animation: fadeIn 0.4s ease;
+}
+
+.tag-mito {
+    color: #d32f2f;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+.tag-verdade {
+    color: #388e3c;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
